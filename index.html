@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>딸기청춘 — 틀니도 반한 논산딸기 (공식)</title>
+  <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --color-bg: #F7F6FA;
+      --color-surface: #FFFFFF;
+      --color-green: #40916C;
+      --color-green-dark: #2D6A4F;
+      --color-pink: #FF4D6D;
+      --color-pink-soft: #FFF0F3;
+      --color-dark: #111111;
+      --color-text: #1A1A1A;
+      --color-text-light: #6B7280;
+      --color-border: rgba(17, 17, 17, 0.08);
+      --font-display: "Outfit", "Pretendard", -apple-system, sans-serif;
+      --font-body: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+      --radius-sm: 12px;
+      --radius: 20px;
+      --radius-lg: 28px;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      --shadow-lg: 0 20px 60px rgba(255, 77, 109, 0.12);
+      --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      --base-font: 16px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-size: var(--base-font);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.silver-mode {
+      --base-font: 24px;
+      padding-bottom: 80px;
+    }
+
+    body.silver-mode .features__grid,
+    body.silver-mode .taste__layout,
+    body.silver-mode .dashboard__grid,
+    body.silver-mode .social__grid,
+    body.silver-mode .timeline__steps,
+    body.silver-mode .farms__grid,
+    body.silver-mode .season__grid {
+      grid-template-columns: 1fr !important;
+    }
+
+    body.silver-mode .variety-intro__tabs { flex-direction: column; }
+    body.silver-mode .taste__chart-wrap { max-width: 100%; }
+    body.silver-mode .header__slogan { display: none; }
+    body.silver-mode .social__card:hover { transform: none; }
+
+    a { text-decoration: none; color: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-pink);
+      margin-bottom: 16px;
+    }
+
+    .section-heading {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--color-dark);
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 560px;
+      margin: 0 auto 56px;
+    }
+
+    .section-sub {
+      color: var(--color-text-light);
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+
+    /* ── Header ── */
+    .header {
+      background: rgba(247, 246, 250, 0.8);
+      backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 1px solid var(--color-border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 28px;
+      flex-wrap: wrap;
+    }
+
+    .header__left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .header__brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 1.375rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--color-dark);
+      transition: color var(--transition);
+    }
+
+    .header__brand > span:last-child { color: inherit; }
+
+    .header__accent { color: var(--color-pink); }
+
+    .header__brand:hover .header__accent { color: var(--color-pink); }
+
+    .header__strawberry { font-size: 1.25rem; }
+
+    .header__slogan {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--color-text-light);
+      padding: 8px 16px;
+      border-radius: 100px;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+    }
+
+    .btn-silver {
+      font-family: var(--font-body);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 100px;
+      border: 1px solid var(--color-border);
+      background: var(--color-surface);
+      color: var(--color-text);
+      cursor: pointer;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-silver:hover {
+      border-color: var(--color-green);
+      color: var(--color-green);
+    }
+
+    .btn-silver.is-active {
+      background: var(--color-dark);
+      border-color: var(--color-dark);
+      color: #fff;
+    }
+
+    .sticky-call {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 200;
+      background: var(--color-dark);
+      color: #fff;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      text-align: center;
+      padding: 18px;
+    }
+
+    body.silver-mode .sticky-call { display: block; }
+
+    /* ── Hero ── */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 80px 0 100px;
+      background: var(--color-surface);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .hero__mesh {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 90% 20%, rgba(255, 77, 109, 0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 10% 80%, rgba(64, 145, 108, 0.1) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    .hero__grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--color-pink-soft);
+      color: var(--color-pink);
+      padding: 6px 14px;
+      border-radius: 100px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .hero__title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.08;
+      margin-bottom: 24px;
+      color: var(--color-dark);
+    }
+
+    .hero__title em {
+      font-style: normal;
+      background: linear-gradient(135deg, var(--color-pink) 0%, #FF758F 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero__desc {
+      font-size: 1.0625rem;
+      color: var(--color-text-light);
+      line-height: 1.75;
+      margin-bottom: 36px;
+      max-width: 480px;
+    }
+
+    .hero__visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 320px;
+    }
+
+    .hero__orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(40px);
+    }
+
+    .hero__orb--1 {
+      width: 240px;
+      height: 240px;
+      background: rgba(255, 77, 109, 0.35);
+      top: 10%;
+      right: 10%;
+    }
+
+    .hero__orb--2 {
+      width: 180px;
+      height: 180px;
+      background: rgba(64, 145, 108, 0.3);
+      bottom: 10%;
+      left: 10%;
+    }
+
+    .hero__emoji {
+      font-size: 8rem;
+      position: relative;
+      z-index: 1;
+      filter: drop-shadow(0 20px 40px rgba(255, 77, 109, 0.25));
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 16px 32px;
+      border-radius: 100px;
+      font-family: var(--font-display);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all var(--transition);
+    }
+
+    .btn--primary {
+      background: var(--color-dark);
+      color: #fff;
+    }
+
+    .btn--primary:hover {
+      background: var(--color-pink);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* ── Taste Chart ── */
+    .taste {
+      padding: 100px 0;
+    }
+
+    .taste__layout {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .taste__tabs {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .taste__tab {
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      padding: 18px 22px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--color-border);
+      background: var(--color-surface);
+      cursor: pointer;
+      text-align: left;
+      transition: all var(--transition);
+    }
+
+    .taste__tab:hover {
+      border-color: rgba(255, 77, 109, 0.3);
+      transform: translateX(4px);
+    }
+
+    .taste__tab.is-active {
+      border-color: var(--color-pink);
+      background: var(--color-pink-soft);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .taste__tab-desc {
+      display: block;
+      font-size: 0.8125rem;
+      font-weight: 400;
+      color: var(--color-text-light);
+      margin-top: 4px;
+    }
+
+    .taste__tab.is-active .taste__tab-desc { color: var(--color-text); }
+
+    .taste__chart-wrap {
+      background: var(--color-surface);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      border: 1px solid var(--color-border);
+      box-shadow: var(--shadow);
+    }
+
+    .taste__recommend {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--color-green-dark);
+      min-height: 1.5em;
+    }
+
+    /* ── Variety Intro ── */
+    .variety-intro { padding: 100px 0; background: var(--color-surface); }
+
+    .variety-intro__tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 0;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 6px;
+      background: var(--color-bg);
+      border-radius: var(--radius) var(--radius) 0 0;
+      border: 1px solid var(--color-border);
+      border-bottom: none;
+    }
+
+    .variety-intro__tab {
+      font-family: var(--font-display);
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 12px 24px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--color-text-light);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .variety-intro__tab:hover { color: var(--color-text); }
+
+    .variety-intro__tab.is-active {
+      background: var(--color-pink);
+      color: #fff;
+    }
+
+    .variety-intro__panel {
+      background: var(--color-surface);
+      border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+      padding: 40px;
+      border: 1px solid var(--color-border);
+      border-top: none;
+      min-height: 180px;
+    }
+
+    .variety-intro__content { display: none; }
+    .variety-intro__content.is-active { display: block; }
+
+    .variety-intro__name {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--color-dark);
+      margin-bottom: 12px;
+    }
+
+    .variety-intro__desc {
+      font-size: 1rem;
+      color: var(--color-text-light);
+      line-height: 1.75;
+      margin-bottom: 16px;
+    }
+
+    .variety-intro__stat {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      background: var(--color-bg);
+      color: var(--color-green-dark);
+      padding: 6px 14px;
+      border-radius: 100px;
+      border: 1px solid var(--color-border);
+    }
+
+    /* ── Timeline ── */
+    .timeline { padding: 100px 0; }
+
+    .timeline__steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .timeline__step {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      text-align: center;
+      opacity: 0.5;
+      transition: all 0.4s ease;
+    }
+
+    .timeline__step.is-active {
+      opacity: 1;
+      border-color: var(--color-pink);
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-4px);
+    }
+
+    .timeline__step.is-done {
+      opacity: 0.85;
+      border-color: var(--color-green);
+    }
+
+    .timeline__icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 16px;
+      background: var(--color-bg);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+
+    .timeline__step.is-active .timeline__icon { background: var(--color-pink-soft); }
+
+    .timeline__time {
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-pink);
+      margin-bottom: 8px;
+    }
+
+    .timeline__title {
+      font-family: var(--font-display);
+      font-size: 1.0625rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--color-dark);
+      margin-bottom: 8px;
+    }
+
+    .timeline__desc {
+      font-size: 0.875rem;
+      color: var(--color-text-light);
+      line-height: 1.6;
+    }
+
+    .timeline__badge {
+      display: inline-block;
+      margin-top: 14px;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 100px;
+      background: var(--color-bg);
+      color: var(--color-text-light);
+    }
+
+    .timeline__step.is-active .timeline__badge {
+      background: var(--color-pink);
+      color: #fff;
+    }
+
+    /* ── Features ── */
+    .features { padding: 100px 0 60px; }
+
+    .features__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: var(--color-surface);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      border: 1px solid var(--color-border);
+      transition: all var(--transition);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+      border-color: rgba(255, 77, 109, 0.2);
+    }
+
+    .feature-card__emoji {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+      background: var(--color-bg);
+      border-radius: 14px;
+    }
+
+    .feature-card__title {
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--color-dark);
+      margin-bottom: 10px;
+    }
+
+    .feature-card__text {
+      font-size: 0.875rem;
+      color: var(--color-text-light);
+      line-height: 1.7;
+    }
+
+    /* ── Season ── */
+    .season {
+      padding: 100px 0;
+      background: var(--color-surface);
+      border-top: 1px solid var(--color-border);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .season__grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .season__card {
+      background: var(--color-bg);
+      border-radius: var(--radius);
+      padding: 28px 20px;
+      text-align: center;
+      border: 1px solid var(--color-border);
+      transition: all var(--transition);
+    }
+
+    .season__card.is-current {
+      background: var(--color-dark);
+      border-color: var(--color-dark);
+      color: #fff;
+      transform: scale(1.03);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .season__card.is-current .season__month { color: #fff; }
+    .season__card.is-current .season__phase { color: rgba(255,255,255,0.7); }
+    .season__card.is-current .season__badge { display: inline-block; }
+
+    .season__month {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--color-dark);
+      margin-bottom: 8px;
+    }
+
+    .season__phase {
+      font-size: 0.8125rem;
+      color: var(--color-text-light);
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .season__badge {
+      display: none;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: var(--color-pink);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 100px;
+    }
+
+    .season__off {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 0.875rem;
+      color: var(--color-text-light);
+      display: none;
+    }
+
+    .season__off.is-visible { display: block; }
+
+    /* ── Dashboard ── */
+    .dashboard { padding: 60px 0 100px; }
+
+    .dashboard__panel {
+      background: var(--color-dark);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      color: #fff;
+    }
+
+    .dashboard__label {
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dashboard__live {
+      font-size: 0.625rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      background: var(--color-pink);
+      padding: 4px 10px;
+      border-radius: 100px;
+    }
+
+    .dashboard__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .dashboard__item {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-sm);
+      padding: 24px 20px;
+      text-align: center;
+    }
+
+    .dashboard__item-icon { font-size: 1.75rem; margin-bottom: 12px; }
+
+    .dashboard__item-label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      opacity: 0.6;
+      margin-bottom: 6px;
+      letter-spacing: 0.04em;
+    }
+
+    .dashboard__item-value {
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 700;
+    }
+
+    .dashboard__note {
+      margin-top: 24px;
+      font-size: 0.8125rem;
+      opacity: 0.5;
+      text-align: center;
+    }
+
+    /* ── Farms ── */
+    .farms { padding: 100px 0; background: var(--color-surface); }
+
+    .farms__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .farm-card {
+      background: var(--color-bg);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      border: 1px solid var(--color-border);
+      transition: all var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .farm-card:hover {
+      border-color: var(--color-pink);
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-4px);
+    }
+
+    .farm-card__name {
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--color-dark);
+      margin-bottom: 20px;
+    }
+
+    .farm-card__row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-size: 0.875rem;
+      line-height: 1.5;
+    }
+
+    .farm-card__label {
+      flex-shrink: 0;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-text-light);
+      min-width: 48px;
+      padding-top: 2px;
+    }
+
+    .farm-card__value { color: var(--color-text); }
+
+    .farm-card__btn { margin-top: auto; padding-top: 24px; }
+
+    .btn--outline {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 14px 20px;
+      border-radius: 100px;
+      font-family: var(--font-display);
+      font-size: 0.875rem;
+      font-weight: 600;
+      border: 1px solid var(--color-dark);
+      color: var(--color-dark);
+      background: transparent;
+      transition: all var(--transition);
+    }
+
+    .btn--outline:hover {
+      background: var(--color-dark);
+      color: #fff;
+    }
+
+    /* ── Social ── */
+    .social { padding: 100px 0; }
+
+    .social__hashtag {
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--color-pink);
+      margin-bottom: 32px;
+      letter-spacing: -0.01em;
+    }
+
+    .social__grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .social__card {
+      position: relative;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      aspect-ratio: 1;
+      cursor: pointer;
+      transition: transform var(--transition);
+    }
+
+    .social__card:hover { transform: scale(1.02); z-index: 2; }
+
+    .social__card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .social__card:hover img { transform: scale(1.06); }
+
+    .social__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(17, 17, 17, 0.9) 0%, transparent 55%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 16px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .social__card:hover .social__overlay { opacity: 1; }
+
+    .social__caption {
+      font-size: 0.8125rem;
+      color: #fff;
+      line-height: 1.45;
+    }
+
+    .social__user {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.6);
+      margin-top: 4px;
+      letter-spacing: 0.02em;
+    }
+
+    /* ── Footer ── */
+    .footer {
+      margin-top: auto;
+      background: var(--color-dark);
+      color: #fff;
+      padding: 40px 0;
+    }
+
+    .footer__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer__brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .footer__contact {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.8);
+      padding: 10px 20px;
+      border-radius: 100px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: all var(--transition);
+    }
+
+    .footer__contact:hover {
+      background: var(--color-pink);
+      border-color: var(--color-pink);
+      color: #fff;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      .hero__grid { grid-template-columns: 1fr; }
+      .hero__visual { min-height: 200px; order: -1; }
+      .hero__emoji { font-size: 5rem; }
+      .taste__layout { grid-template-columns: 1fr; }
+      .social__grid { grid-template-columns: repeat(2, 1fr); }
+      .timeline__steps { grid-template-columns: 1fr; }
+      .season__grid { grid-template-columns: repeat(2, 1fr); }
+      .farms__grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .header__inner { flex-direction: column; align-items: flex-start; }
+      .hero { padding: 56px 0 72px; }
+      .btn--primary { width: 100%; }
+      .features__grid,
+      .dashboard__grid { grid-template-columns: 1fr; }
+      .season__grid { grid-template-columns: 1fr; }
+      .footer__inner { flex-direction: column; align-items: flex-start; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <div class="header__left">
+        <a href="#" class="header__brand">
+          <span class="header__strawberry" aria-hidden="true">🍓</span>
+          <span>딸기<span class="header__accent">청춘</span></span>
+        </a>
+        <button type="button" class="btn-silver" id="silverToggle" aria-pressed="false">
+          🦷 효도 모드 (글씨 크게)
+        </button>
+      </div>
+      <p class="header__slogan">틀니 압수! 잇몸도 반한 논산딸기 🦷🍓</p>
+    </div>
+  </header>
+
+  <a href="tel:010-1111-2222" class="sticky-call" id="stickyCall" aria-label="전화 주문하기">
+    📞 할머니도 주문 가능 — 010-1111-2222
+  </a>
+
+  <main>
+    <section class="hero">
+      <div class="hero__mesh" aria-hidden="true"></div>
+      <div class="container hero__grid">
+        <div class="hero__inner">
+          <span class="hero__badge">논산 특산 · 잇몸 인증</span>
+          <h1 class="hero__title">
+            <em>논산 딸기</em> 먹고<br>
+            틀니 날아갈 각오로
+          </h1>
+          <p class="hero__desc">
+            마트 딸기는 "그냥 딸기"예요. 논산 설향은 "와 이거 뭐야" 수준이에요.
+            새벽 5시에 일어난 농부 아저씨가 직접 따서, 당신의 냉장고까지
+            눈물 없이는 못 보내는 신선함으로 배달합니다.
+          </p>
+          <a href="tel:010-1111-2222" class="btn btn--primary">지금 주문하기 →</a>
+        </div>
+        <div class="hero__visual" aria-hidden="true">
+          <div class="hero__orb hero__orb--1"></div>
+          <div class="hero__orb hero__orb--2"></div>
+          <span class="hero__emoji">🍓</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. 맛 시각화 레이더 차트 -->
+    <section class="taste" id="taste">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Taste Chart</span>
+          <h2 class="section-heading">품종별 맛 비교</h2>
+          <p class="section-sub">*농부 형이 대충 그려준 그래프. 맛은 진짜예요.</p>
+        </div>
+        <div class="taste__layout">
+          <div class="taste__tabs" role="tablist" aria-label="딸기 품종 선택">
+            <button type="button" class="taste__tab is-active" role="tab" aria-selected="true" data-variety="seolhyang">
+              🍓 설향
+              <span class="taste__tab-desc">국민 딸기. 틀니도 OK</span>
+            </button>
+            <button type="button" class="taste__tab" role="tab" aria-selected="false" data-variety="kingsberry">
+              👑 킹스베리
+              <span class="taste__tab-desc">크기만큼 자존심도 큼</span>
+            </button>
+            <button type="button" class="taste__tab" role="tab" aria-selected="false" data-variety="vitaberry">
+              ✨ 비타베리
+              <span class="taste__tab-desc">한 입 = 샤워 한 번 분량 과즙</span>
+            </button>
+          </div>
+          <div class="taste__chart-wrap">
+            <canvas id="tasteChart" aria-label="품종별 맛 레이더 차트"></canvas>
+            <p class="taste__recommend" id="tasteRecommend"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 품종 소개 탭 -->
+    <section class="variety-intro" id="varietyIntro">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Varieties</span>
+          <h2 class="section-heading">딸기 품종 TMI</h2>
+          <p class="section-sub">딸기청춘이 키우는 3형제 — 성격 다 다름</p>
+        </div>
+        <div class="variety-intro__tabs" role="tablist" aria-label="딸기 품종 소개">
+          <button type="button" class="variety-intro__tab is-active" role="tab" aria-selected="true" data-intro="seolhyang">설향</button>
+          <button type="button" class="variety-intro__tab" role="tab" aria-selected="false" data-intro="jukhyang">죽향</button>
+          <button type="button" class="variety-intro__tab" role="tab" aria-selected="false" data-intro="geumsil">금실</button>
+        </div>
+        <div class="variety-intro__panel">
+          <article class="variety-intro__content is-active" id="intro-seolhyang" role="tabpanel">
+            <h3 class="variety-intro__name">🍓 설향</h3>
+            <p class="variety-intro__desc">
+              설향 = 딸기계 아이유. 누구한테 줘도 "오 예~" 나옴.
+              부드러워서 할머니도, 틀니 쓰시는 분도, 이가 없는 강아지도* OK.
+              (*강아지에게 딸기 주지 마세요. 농부가 슬퍼합니다.)
+            </p>
+            <span class="variety-intro__stat">생산량 85% — 압도적 1등 (거의 독재)</span>
+          </article>
+          <article class="variety-intro__content" id="intro-jukhyang" role="tabpanel" hidden>
+            <h3 class="variety-intro__name">🌿 죽향</h3>
+            <p class="variety-intro__desc">
+              이름이 '죽향'인 이유: 먹으면 향기에 죽을 뻔해서.
+              향수 대신 딸기 하나 깎아서 방에 두면 됨.
+              SNS 감성샷 찍을 때 필수. #향기미쳤 #이거뭐야
+            </p>
+            <span class="variety-intro__stat">향기 지수 ★★★★★ (이웃집까지 냄새 감)</span>
+          </article>
+          <article class="variety-intro__content" id="intro-geumsil" role="tabpanel" hidden>
+            <h3 class="variety-intro__name">✨ 금실</h3>
+            <p class="variety-intro__desc">
+              단단함의 끝판왕. 택배 3일 와도 멀쩡.
+              새콤달콤해서 입맛 돌아옴 — 다이어트 중인데 이거 먹고
+              "내일부터 다시" 선언하는 분 90%.
+            </p>
+            <span class="variety-intro__stat">보관력 SSS · 다이어트 킬러</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 새벽 수확 - 당일 발송 타임라인 -->
+    <section class="timeline" id="timeline">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Delivery</span>
+          <h2 class="section-heading">오늘의 딸기 생존기</h2>
+          <p class="section-sub">딸기 한 알의 하루 — 지금 어디쯤 살아있을까?</p>
+        </div>
+        <div class="timeline__steps" id="timelineSteps">
+          <article class="timeline__step" data-step="0">
+            <div class="timeline__icon" aria-hidden="true">🍓</div>
+            <p class="timeline__time">05:00 ~ 08:00</p>
+            <h3 class="timeline__title">밭 탈출 작전</h3>
+            <p class="timeline__desc">새벽 5시, 농부 아저씨가<br>"일어나라, 딸기들아" 외치며 수확</p>
+            <span class="timeline__badge">대기 중</span>
+          </article>
+          <article class="timeline__step" data-step="1">
+            <div class="timeline__icon" aria-hidden="true">📦</div>
+            <p class="timeline__time">09:00 ~ 12:00</p>
+            <h3 class="timeline__title">뷰티 필터 (선별)</h3>
+            <p class="timeline__desc">못생긴 딸기는 가족이 먹음<br>(진짜임. 농부 딸이 좋아함)</p>
+            <span class="timeline__badge">대기 중</span>
+          </article>
+          <article class="timeline__step" data-step="2">
+            <div class="timeline__icon" aria-hidden="true">🚚</div>
+            <p class="timeline__time">13:00 ~ 16:00</p>
+            <h3 class="timeline__title">택배 차 탑승</h3>
+            <p class="timeline__desc">"빨리 가세요, 상해요!"<br>딸기가 택배 기사님께 부탁 중</p>
+            <span class="timeline__badge">대기 중</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Why Us</span>
+          <h2 class="section-heading">왜 딸기청춘인가</h2>
+          <p class="section-sub">광고 아님. 진짜 이유 세 가지.</p>
+        </div>
+        <div class="features__grid">
+          <article class="feature-card">
+            <span class="feature-card__emoji" aria-hidden="true">🚚</span>
+            <h3 class="feature-card__title">산지직송 (마트랑 다름)</h3>
+            <p class="feature-card__text">
+              마트 딸기: 3일 전 수확, 2일 전 도매, 1일 전 진열.
+              우리 딸기: 오늘 아침 수확, 오늘 오후 출발.
+              차이 = 당신의 표정.
+            </p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-card__emoji" aria-hidden="true">🦷</span>
+            <h3 class="feature-card__title">틀니 압수급 부드러움</h3>
+            <p class="feature-card__text">
+              슬로건 장난 아님. 할아버지가 한 알 드시고
+              "이거 뭐야, 잇몸이 행복해" 하셨어요.
+              (실화. 목격자 3명)
+            </p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-card__emoji" aria-hidden="true">🏆</span>
+            <h3 class="feature-card__title">논산 = 딸기의 수도</h3>
+            <p class="feature-card__text">
+              국내 딸기 생산 1위. 여기서 못 키우면
+              다른 데서도 못 키움. (농부 형 말)
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 시즌 캘린더 -->
+    <section class="season" id="season">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Season</span>
+          <h2 class="section-heading">딸기 시즌 캘린더</h2>
+          <p class="section-sub">언제 사야 후회 안 하냐면 — 거의 항상</p>
+        </div>
+        <div class="season__grid" id="seasonGrid">
+          <article class="season__card" data-months="11">
+            <p class="season__month">11월</p>
+            <p class="season__phase">정식 · "드디어 시작!"</p>
+            <span class="season__badge">지금!</span>
+          </article>
+          <article class="season__card" data-months="12,1">
+            <p class="season__month">12~1월</p>
+            <p class="season__phase">초기 출하 · 선물용 1순위</p>
+            <span class="season__badge">지금!</span>
+          </article>
+          <article class="season__card" data-months="2,3">
+            <p class="season__month">2~3월</p>
+            <p class="season__phase">최성수기 · 지갑 열어</p>
+            <span class="season__badge">지금!</span>
+          </article>
+          <article class="season__card" data-months="4,5">
+            <p class="season__month">4~5월</p>
+            <p class="season__phase">마무리 · 아직 안 늦음</p>
+            <span class="season__badge">지금!</span>
+          </article>
+        </div>
+        <p class="season__off" id="seasonOff">6~10월: 딸기 없음. 농부는 쉼. 당신은 참음. 11월에 봐요 🍓</p>
+      </div>
+    </section>
+
+    <!-- 4. 스마트팜 환경 대시보드 -->
+    <section class="dashboard" id="dashboard">
+      <div class="container">
+        <div class="dashboard__panel">
+          <p class="dashboard__label">
+            🏡 딸기들이 사는 하우스 (CCTV 아님)
+            <span class="dashboard__live">LIVE</span>
+          </p>
+          <div class="dashboard__grid">
+            <div class="dashboard__item">
+              <div class="dashboard__item-icon" aria-hidden="true">☀️</div>
+              <p class="dashboard__item-label">오늘의 일조량</p>
+              <p class="dashboard__item-value" id="dashSunlight">최적</p>
+            </div>
+            <div class="dashboard__item">
+              <div class="dashboard__item-icon" aria-hidden="true">🌡️</div>
+              <p class="dashboard__item-label">딸기 기분 온도</p>
+              <p class="dashboard__item-value" id="dashTemp">20°C</p>
+            </div>
+            <div class="dashboard__item">
+              <div class="dashboard__item-icon" aria-hidden="true">💧</div>
+              <p class="dashboard__item-label">마시는 물</p>
+              <p class="dashboard__item-value">탑정호 1급수</p>
+            </div>
+          </div>
+          <p class="dashboard__note">*딸기가 나보다 좋은 환경에서 자랍니다. (진심)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 농장 카드 갤러리 -->
+    <section class="farms" id="farms">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Visit</span>
+          <h2 class="section-heading">농장 투어</h2>
+          <p class="section-sub">*훔쳐먹기 = 체험 수확. 합법입니다.</p>
+        </div>
+        <div class="farms__grid">
+          <article class="farm-card">
+            <h3 class="farm-card__name">🌾 연산 딸기 농장</h3>
+            <div class="farm-card__row">
+              <span class="farm-card__label">주소</span>
+              <span class="farm-card__value">충남 논산시 연산면 (GPS 믿지 마세요)</span>
+            </div>
+            <div class="farm-card__row">
+              <span class="farm-card__label">운영</span>
+              <span class="farm-card__value">체험 + 직판 (아이들 환호 보장)</span>
+            </div>
+            <div class="farm-card__row">
+              <span class="farm-card__label">시간</span>
+              <span class="farm-card__value">주말 09:00~17:00 (평일은 농부도 쉼)</span>
+            </div>
+            <div class="farm-card__btn">
+              <a href="tel:010-1111-2222" class="btn--outline">예약 (말로만 해도 됨)</a>
+            </div>
+          </article>
+          <article class="farm-card">
+            <h3 class="farm-card__name">🏡 부적 딸기 농장</h3>
+            <div class="farm-card__row">
+              <span class="farm-card__label">주소</span>
+              <span class="farm-card__value">충남 논산시 부적면</span>
+            </div>
+            <div class="farm-card__row">
+              <span class="farm-card__label">운영</span>
+              <span class="farm-card__value">직판 전용 (수다 NO, 딸기 YES)</span>
+            </div>
+            <div class="farm-card__row">
+              <span class="farm-card__label">시간</span>
+              <span class="farm-card__value">평일 10:00~18:00</span>
+            </div>
+            <div class="farm-card__btn">
+              <a href="tel:010-1111-2222" class="btn--outline">사전 예약 추천</a>
+            </div>
+          </article>
+          <article class="farm-card">
+            <h3 class="farm-card__name">☕ 도심 체험장</h3>
+            <div class="farm-card__row">
+              <span class="farm-card__label">주소</span>
+              <span class="farm-card__value">충남 논산시 시내 (찾기 쉬움)</span>
+            </div>
+            <div class="farm-card__row">
+              <span class="farm-card__label">운영</span>
+              <span class="farm-card__value">카페 + 체험 (인스타 각)</span>
+            </div>
+            <div class="farm-card__row">
+              <span class="farm-card__label">시간</span>
+              <span class="farm-card__value">매일 11:00~20:00</span>
+            </div>
+            <div class="farm-card__btn">
+              <a href="tel:010-1111-2222" class="btn--outline">데이트 코스 OK</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 인스타그램 소셜 프루프 -->
+    <section class="social" id="social">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Reviews</span>
+          <h2 class="section-heading">실제 후기</h2>
+          <p class="section-sub">조작 아님* (*농부 형이 직접 캡처함)</p>
+        </div>
+        <p class="social__hashtag">#딸기청춘 · #틀니압수</p>
+        <div class="social__grid">
+          <article class="social__card">
+            <img src="https://img.siksinhot.com/article/1547094924930205.jpg" alt="딸기 디저트 후기" loading="lazy">
+            <div class="social__overlay">
+              <p class="social__caption">케이크 만들었더니 카페 사장이 "어디서 샀어요?"</p>
+              <span class="social__user">@berry_lover_23</span>
+            </div>
+          </article>
+          <article class="social__card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRnKQI3JbJvpjVbfMusFzhXtAQZOsSgvjznZQ&s" alt="부모님 선물 후기" loading="lazy">
+            <div class="social__overlay">
+              <p class="social__caption">엄마: "이거 어디 거야?" 나: "효도했습니다"</p>
+              <span class="social__user">@filial_daughter</span>
+            </div>
+          </article>
+          <article class="social__card">
+            <img src="https://cdn.newswhoplus.com/news/photo/202601/51364_83344_5846.jpg" alt="신선한 딸기 후기" loading="lazy">
+            <div class="social__overlay">
+              <p class="social__caption">당도 측정기 없어서 혀로 측정함. 결과: 미쳤음</p>
+              <span class="social__user">@strawberry_addict</span>
+            </div>
+          </article>
+          <article class="social__card">
+            <img src="https://i.ytimg.com/vi/_PfQYUdxteo/maxresdefault.jpg" alt="딸기 우유 후기" loading="lazy">
+            <div class="social__overlay">
+              <p class="social__caption">딸기우유 만들었더니 배달 앱 uninstall함</p>
+              <span class="social__user">@home_cafe_j</span>
+            </div>
+          </article>
+          <article class="social__card">
+            <img src="https://cdn.imweb.me/upload/S202201213362185fd23c2/0f2bf1cf38c80.jpg" alt="딸기 박스 후기" loading="lazy">
+            <div class="social__overlay">
+              <p class="social__caption">택배 온 지 10분 만에 박스 비움. 후회 없음</p>
+              <span class="social__user">@nonsan_local</span>
+            </div>
+          </article>
+          <article class="social__card">
+            <img src="https://images.pet-friends.co.kr/v2/community/2025/04/30/8ce7874f-0cfc-4515-92e8-e2233a180fed.jpeg?f=webp" alt="딸기 타르트 후기" loading="lazy">
+            <div class="social__overlay">
+              <p class="social__caption">향이 미쳤어요. 옆집 개도 문 두드림</p>
+              <span class="social__user">@dessert_lab</span>
+            </div>
+          </article>
+          <article class="social__card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXEAskjh5eog-R83mES7W0y4GA-OVYMWMcDg&s" alt="가족 딸기 후기" loading="lazy">
+            <div class="social__overlay">
+              <p class="social__caption">아이: "엄마 이거 더 사줘" 엄마: "전화번호 뭐야?"</p>
+              <span class="social__user">@happy_mom_k</span>
+            </div>
+          </article>
+          <article class="social__card">
+            <img src="https://cdn.imweb.me/thumbnail/20260128/9dc6eb6738a83.jpg" alt="딸기 선물 후기" loading="lazy">
+            <div class="social__overlay">
+              <p class="social__caption">선물 받은 분이 3초 만에 "재주문 링크 좀"</p>
+              <span class="social__user">@gift_master</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p class="footer__brand"><span aria-hidden="true">🍓</span> 딸기청춘</p>
+      <a href="tel:010-1111-2222" class="footer__contact">010-1111-2222</a>
+    </div>
+  </footer>
+
+  <script>
+    /* ── 1. 품종별 맛 레이더 차트 ── */
+    const varietyData = {
+      seolhyang: {
+        label: '설향',
+        values: [85, 60, 70, 75, 90],
+        recommend: '👉 설향: "무난하게 맛있어요"의 끝판왕. 틀니 파티 추천.'
+      },
+      kingsberry: {
+        label: '킹스베리',
+        values: [95, 45, 80, 70, 75],
+        recommend: '👉 킹스베리: 크기 보고 깜짝. 맛 보고 기절. (과장 10%)'
+      },
+      vitaberry: {
+        label: '비타베리',
+        values: [75, 70, 90, 95, 65],
+        recommend: '👉 비타베리: 한 입 = 티슈 필수. 과즙 폭탄 주의.'
+      }
+    };
+
+    const tasteLabels = ['당도', '산도', '식감', '과즙', '향'];
+    let tasteChart = null;
+    let currentVariety = 'seolhyang';
+
+    function initTasteChart() {
+      const ctx = document.getElementById('tasteChart').getContext('2d');
+      const data = varietyData[currentVariety];
+
+      tasteChart = new Chart(ctx, {
+        type: 'radar',
+        data: {
+          labels: tasteLabels,
+          datasets: [{
+            label: data.label,
+            data: data.values,
+            backgroundColor: 'rgba(255, 77, 109, 0.25)',
+            borderColor: '#FF4D6D',
+            borderWidth: 2,
+            pointBackgroundColor: '#40916C',
+            pointBorderColor: '#fff',
+            pointHoverBackgroundColor: '#FF4D6D',
+            pointRadius: 5
+          }]
+        },
+        options: {
+          responsive: true,
+          animation: { duration: 800, easing: 'easeOutQuart' },
+          scales: {
+            r: {
+              min: 0,
+              max: 100,
+              ticks: { stepSize: 20, display: false },
+              grid: { color: 'rgba(64, 145, 108, 0.15)' },
+              angleLines: { color: 'rgba(64, 145, 108, 0.15)' },
+              pointLabels: {
+                font: { family: 'Outfit, Pretendard, sans-serif', size: 13, weight: '600' },
+                color: '#111111'
+              }
+            }
+          },
+          plugins: {
+            legend: { display: false }
+          }
+        }
+      });
+
+      document.getElementById('tasteRecommend').textContent = data.recommend;
+    }
+
+    function updateTasteChart(variety) {
+      currentVariety = variety;
+      const data = varietyData[variety];
+      tasteChart.data.datasets[0].label = data.label;
+      tasteChart.data.datasets[0].data = data.values;
+      tasteChart.update();
+      document.getElementById('tasteRecommend').textContent = data.recommend;
+    }
+
+    document.querySelectorAll('.taste__tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.taste__tab').forEach(t => {
+          t.classList.remove('is-active');
+          t.setAttribute('aria-selected', 'false');
+        });
+        tab.classList.add('is-active');
+        tab.setAttribute('aria-selected', 'true');
+        updateTasteChart(tab.dataset.variety);
+      });
+    });
+
+    /* ── 2. 효도 선물 Silver-Friendly 모드 ── */
+    const silverToggle = document.getElementById('silverToggle');
+
+    silverToggle.addEventListener('click', () => {
+      const isActive = document.body.classList.toggle('silver-mode');
+      silverToggle.classList.toggle('is-active', isActive);
+      silverToggle.setAttribute('aria-pressed', isActive);
+      silverToggle.textContent = isActive ? '👓 젊은이 모드로' : '🦷 효도 모드 (글씨 크게)';
+    });
+
+    /* ── 3. 실시간 배송 타임라인 ── */
+    function updateTimeline() {
+      const hour = new Date().getHours();
+      const steps = document.querySelectorAll('.timeline__step');
+      let activeIndex = -1;
+
+      if (hour >= 5 && hour < 9) activeIndex = 0;
+      else if (hour >= 9 && hour < 13) activeIndex = 1;
+      else if (hour >= 13 && hour < 17) activeIndex = 2;
+
+      const badges = ['딸기 탈출 중 🍓', '외모 심사 중 📦', '택배 탑승 대기 🚚'];
+      const doneBadges = ['탈출 성공 ✅', '합격 (예쁨) ✅', '출발! 🛫'];
+
+      steps.forEach((step, i) => {
+        step.classList.remove('is-active', 'is-done');
+        const badge = step.querySelector('.timeline__badge');
+
+        if (activeIndex === -1) {
+          badge.textContent = '딸기들 수면 중 💤';
+        } else if (i < activeIndex) {
+          step.classList.add('is-done');
+          badge.textContent = doneBadges[i];
+        } else if (i === activeIndex) {
+          step.classList.add('is-active');
+          badge.textContent = badges[i];
+        } else {
+          badge.textContent = '순서 기다리는 중';
+        }
+      });
+    }
+
+    /* ── 4. 스마트팜 대시보드 (동적 온도/일조) ── */
+    function updateDashboard() {
+      const hour = new Date().getHours();
+      const tempEl = document.getElementById('dashTemp');
+      const sunEl = document.getElementById('dashSunlight');
+
+      const baseTemp = 18 + Math.sin((hour - 6) * Math.PI / 12) * 4;
+      tempEl.textContent = baseTemp.toFixed(1) + '°C';
+
+      if (hour >= 7 && hour < 17) {
+        sunEl.textContent = hour >= 10 && hour < 15 ? '딸기 행복 ☀️' : '그럭저럭';
+      } else {
+        sunEl.textContent = 'LED 콘서트';
+      }
+    }
+
+    /* ── 5. 품종 소개 탭 ── */
+    document.querySelectorAll('.variety-intro__tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.intro;
+
+        document.querySelectorAll('.variety-intro__tab').forEach(t => {
+          t.classList.remove('is-active');
+          t.setAttribute('aria-selected', 'false');
+        });
+        document.querySelectorAll('.variety-intro__content').forEach(c => {
+          c.classList.remove('is-active');
+          c.hidden = true;
+        });
+
+        tab.classList.add('is-active');
+        tab.setAttribute('aria-selected', 'true');
+        const panel = document.getElementById('intro-' + target);
+        panel.classList.add('is-active');
+        panel.hidden = false;
+      });
+    });
+
+    /* ── 6. 시즌 캘린더 하이라이트 ── */
+    function updateSeasonCalendar() {
+      const month = new Date().getMonth() + 1;
+      const cards = document.querySelectorAll('.season__card');
+      let matched = false;
+
+      cards.forEach(card => {
+        const months = card.dataset.months.split(',').map(Number);
+        const isCurrent = months.includes(month);
+        card.classList.toggle('is-current', isCurrent);
+        if (isCurrent) matched = true;
+      });
+
+      document.getElementById('seasonOff').classList.toggle('is-visible', !matched);
+    }
+
+    initTasteChart();
+    updateTimeline();
+    updateDashboard();
+    updateSeasonCalendar();
+    setInterval(updateTimeline, 60000);
+    setInterval(updateDashboard, 300000);
+  </script>
+</body>
+</html>
